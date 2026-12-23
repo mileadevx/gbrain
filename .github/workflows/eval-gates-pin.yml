@@ -25,7 +25,7 @@ concurrency:
 jobs:
   plan:
     if: github.repository == 'garrytan/gbrain'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 10
     outputs:
       tags: ${{ steps.plan.outputs.tags }}
@@ -54,7 +54,7 @@ jobs:
   publish:
     needs: plan
     if: needs.plan.outputs.tags != ''
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 10
     permissions:
       contents: write
