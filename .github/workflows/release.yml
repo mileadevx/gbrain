@@ -69,7 +69,7 @@ concurrency:
 
 jobs:
   version:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 10
     outputs:
       version: ${{ steps.v.outputs.version }}
@@ -107,7 +107,7 @@ jobs:
     needs: version
     # Skipped on a dry run: its publish output is then empty, never 'true', and every publishing job needs 'true'.
     if: needs.version.outputs.exists == 'false' && !inputs.addon_dry_run
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 120
     permissions:
       contents: read
@@ -323,7 +323,7 @@ jobs:
   rust-addon-package:
     needs: [version, ci-gate, rust-addon]
     if: always() && needs.rust-addon.result == 'success' && (inputs.addon_dry_run || (needs.version.outputs.exists == 'false' && needs.ci-gate.outputs.publish == 'true'))
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 15
     permissions:
       contents: read
@@ -444,7 +444,7 @@ jobs:
     # SHA and smoke-tested under Node before it is attached with its sha256.
     needs: [version, ci-gate]
     if: needs.version.outputs.exists == 'false' && needs.ci-gate.outputs.publish == 'true' && !inputs.addon_dry_run
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 15
     permissions:
       contents: read
@@ -470,7 +470,7 @@ jobs:
   release:
     needs: [version, ci-gate, build, skill-resolver-bundle, rust-addon-package]
     if: needs.version.outputs.exists == 'false' && needs.ci-gate.outputs.publish == 'true' && !inputs.addon_dry_run
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 15
     permissions:
       contents: write  # create the tag + release (scoped to this job only)
@@ -615,7 +615,7 @@ jobs:
   soak:
     needs: [version, ci-gate, release]
     if: needs.version.outputs.exists == 'false' && needs.ci-gate.outputs.publish == 'true' && !inputs.addon_dry_run
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 5
     permissions:
       actions: write  # dispatch production-soak.yml (scoped to this job only)
@@ -644,7 +644,7 @@ jobs:
   publish-template:
     needs: [version, ci-gate, release]
     if: needs.version.outputs.exists == 'false' && needs.ci-gate.outputs.publish == 'true' && !inputs.addon_dry_run
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 15
     permissions:
       contents: read
@@ -751,7 +751,7 @@ jobs:
   publish-codex-plugin:
     needs: [version, ci-gate, release]
     if: needs.version.outputs.exists == 'false' && needs.ci-gate.outputs.publish == 'true' && !inputs.addon_dry_run
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       contents: write  # force-push the codex-plugin branch of THIS repo
     steps:
